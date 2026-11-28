@@ -21,6 +21,15 @@
         font-display: swap;
       }
 
+      /* আরবি লেখার ফন্ট ২ (আলিফ জায়িদা ও আনার জন্য) */
+      @font-face {
+        font-family: "IIMArabic2";
+        src: url("assets/fonts/iimarabicfont2.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+      }
+
       /* বাংলা লেখার ফন্ট */
       @font-face {
         font-family: "CustomFont";
@@ -36,7 +45,8 @@
          অংশ কেটে যাওয়া ঠেকাতে)। ফাইলের ভেতরেই বসানো, আলাদা ফন্ট ফাইল লাগে না। */
       @font-face {
         font-family: "CustomFont";
-        src: url("data:font/ttf;base64,AAEAAAAOAIAAAwBgR0RFRgARAAEAAAdwAAAAFkdQT1MAGQAMAAAHiAAAABBHU1VCyc7RAQAAB5gAAAAgT1MvMnFDXYsAAAIUAAAAYGNtYXAADAo6AAACdAAAADRnYXNwABcACQAAB2AAAAAQZ2x5ZnG1PGYAAADsAAAAnGhlYWTzCkzfAAABsAAAADZoaGVhBs0A+wAAAfAAAAAkaG10eARZAJQAAAHoAAAACGxvY2EATgAVAAABqAAAAAZtYXhwABQBwAAAAYgAAAAgbmFtZXgfgBQAAAKoAAAElnBvc3T+0AAUAAAHQAAAACAAAgBmAAACNwKmAAMABwAAEyERISURIRFmAdH+LwGV/qgCpv1aPAIu/dIAAQAu//0BgAKRACUAACUUBwYjIicmNTQ3NjMyFz4BNTQnLgEnLgE1NDYzMhUcAQceARcWAYBISVYoHiUmKC1PJRQRRh9EIB0qKB43ATBFFEnbWENDFxojLR4gKhQqFjJHHT8cGkMTHixNBw8JL0kcYgAAAQAAAAIA5AAIANoABgABAAAAAAAAAAAAAAAAAAMAAQAAABUATgAAAAEAAAAAQgwjHod+Xw889QAbA+gAAAAAxswZGwAAAADK3K5b/dX+bgReBAkAAAAJAAIAAAAAAAACoABmAbkALgABAAAD6P5wAK8Ed/3V/hEEXgABAAAAAAAAAAAAAAAAAAAAAgADAkABkAAFAAACvAKKAAAAyAK8AooAAAH0ADIA+gAAAgAGAAAAAAAAAAABAAAAAAAAAAAAAAAAAABBVlJPAEAJ5wnnA+j+cACvA+gBkAAAAAEAAAAAAcYCZwAAACAAAAAAAAIAAAADAAAAFAADAAEAAAAUAAQAIAAAAAQABAABAAAJ5///AAAJ5///9hoAAQAAAAAAAAAHAFoAAwABBAkAAAPkAAAAAwABBAkAAQASA+QAAwABBAkAAgAOA/YAAwABBAkAAwAeBAQAAwABBAkABAASA+QAAwABBAkABQAaBCIAAwABBAkABgASA+QARABlAHYAZQBsAG8AcABlAHIAOgAgAFQAYQBuAGIAaQBuACAASQBzAGwAYQBtACAAUwBpAHkAYQBtAA0ACgBEAGUAdgBlAGwAbwBwAGUAZAAgAHUAbgBkAGUAcgAgACcAQQB2AHIAbwAgAEYAbwBuAHQAIABEAGUAdgBlAGwAbwBwAG0AZQBuAHQAIABQAHIAbwBqAGUAYwB0ACcALgANAAoAaAB0AHQAcAA6AC8ALwB3AHcAdwAuAG8AbQBpAGMAcgBvAG4AbABhAGIALgBjAG8AbQANAAoADQAKAFQAaABpAHMAIABGAG8AbgB0ACAAUwBvAGYAdAB3AGEAcgBlACAAaQBzACAAbABpAGMAZQBuAHMAZQBkACAAdQBuAGQAZQByACAAdABoAGUAIABTAEkATAAgAE8AcABlAG4AIABGAG8AbgB0ACAATABpAGMAZQBuAHMAZQAsACAAVgBlAHIAcwBpAG8AbgAgADEALgAwAC4AIABOAG8AIABtAG8AZABpAGYAaQBjAGEAdABpAG8AbgAgAG8AZgAgAHQAaABlACAAbABpAGMAZQBuAHMAZQAgAGkAcwAgAHAAZQByAG0AaQB0AHQAZQBkACwAIABvAG4AbAB5ACAAdgBlAHIAYgBhAHQAaQBtACAAYwBvAHAAeQAgAGkAcwAgAGEAbABsAG8AdwBlAGQALgAgAFQAaABpAHMAIABsAGkAYwBlAG4AcwBlACAAaQBzACAAYwBvAHAAaQBlAGQAIABiAGUAbABvAHcALAAgAGEAbgBkACAAaQBzACAAYQBsAHMAbwAgAGEAdgBhAGkAbABhAGIAbABlACAAdwBpAHQAaAAgAGEAIABGAEEAUQAgAGEAdAA6ACAAaAB0AHQAcAA6AC8ALwBzAGMAcgBpAHAAdABzAC4AcwBpAGwALgBvAHIAZwAvAE8ARgBMAA0ACgBMAGEAdABpAG4AIAB0AHkAcABlAGYAYQBjAGUAcwAgAGEAcgBlACAAZgByAG8AbQAgAEcAZQBuAHQAaQB1AG0AIAAoAGgAdAB0AHAAOgAvAC8AcwBjAHIAaQBwAHQAcwAuAHMAaQBsAC4AbwByAGcALwBjAG0AcwAvAHMAYwByAGkAcAB0AHMALwBwAGEAZwBlAC4AcABoAHAAPwBpAHQAZQBtAF8AaQBkAD0ARwBlAG4AdABpAHUAbQApAC4AIABHAGUAbgB0AGkAdQBtACAAaQBzACAAYQAgAHQAcgBhAGQAZQBtAGEAcgBrACAAbwBmACAAUwBJAEwAIABJAG4AdABlAHIAbgBhAHQAaQBvAG4AYQBsAC4ASwBhAGwAcAB1AHIAdQBzAGgAUgBlAGcAdQBsAGEAcgBBAFYAUgBPADoAIABLAGEAbABwAHUAcgB1AHMAaABWAGUAcgBzAGkAbwBuACAAMAAuADIANQA4AAAAAwAAAAAAAP7NABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMACAACABAAAf//AAMAAQAAAAwAAAAAAAAAAQAAAAIAAQABAAAAAQAAAAoADAAOAAAAAAAAAAEAAAAKABwAHgACYmVuZwAOYm5nMgAOAAAAAAAAAAA=") format("truetype");
+        src: url("data:font/ttf;base64,AAEAAAAOAIAAAwBgR0RFRgARAAEAAAdwAAAAFkdQT1MAGQAMAAAHiAAAABBHU1VCyc7RAQAAB5gAAAAgT1MvMnFDXYsAAAIUAAAAYGNtYXAADAo6AAACdAAAADRnYXNwABcACQAAB2AAAAAQZ2x5ZnG1PGYAAADsAAAAnGhlYWTzCkzfAAABsAAAADZoaGVhBs0A+wAAAfAAAAAkaG10eARZAJQAAAHoAAAACGxvY2EATgAVAAABqAAAAAZtYXhwABQBwAAAAYgAAAAgbmFtZXgfgBQAAAKoAAAElnBvc3T+0AAUAAAHQAAAACAAAgBmAAACNwKmAAMABwAAEyERISURIRFmAdH+LwGV/qgCpv1aPAIu/dIAAQAu//0BgAKRACUAACUUBwYjIicmNTQ3NjMyFz4BNTQnLgEnLgE1NDYzMhUcAQceARcWAYBISVYoHiUmKC1PJRQRRh9EIB0qKB43ATBFFEnbWENDFxojLR4gKhQqFjJHHT8cGkMTHixNBw8JL0kcYgAAAQAAAAIA5AAIANoABgABAAAAAAAAAAAAAAAAAAMAAQAAABUATgAAAAEAAAAAQgwjHod+Xw889QAbA+gAAAAAxswZGwAAAADK3K5b/dX+bgReBAkAAAAJAAIAAAAAAAACoABmAbkALgABAAAD6P5wAK8Ed/3V/hEEXgABAAAAAAAAAAAAAAAAAAAAAgADAkABkAAFAAACvAKKAAAAyAK8AooAAAH0ADIA+gAAAgAGAAAAAAAAAAABAAAAAAAAAAAAAAAAAABBVlJPAEAJ5wnnA+j+cACvA+gBkAAAAAEAAAAAAcYCZwAAACAAAAAAAAIAAAADAAAAFAADAAEAAAAUAAQAIAAAAAQABAABAAAJ5///AAAJ5///9hoAAQAAAAAAAAAHAFoAAwABBAkAAAPkAAAAAwABBAkAAQASA+QAAwABBAkAAgAOA/YAAwABBAkAAwAeBAQAAwABBAkABAASA+QAAwABBAkABQAaBCIAAwABBAkABgASA+QARABlAHYAZQBsAG8AcABlAHIAOgAgAFQAYQBuAGIAaQBuACAASQBzAGwAYQBtACAAUwBpAHkAYQBtAA0ACgBEAGUAdgBlAGwAbwBwAGUAZAAgAHUAbgBkAGUAcgAgACcAQQB2AHIAbwAgAEYAbwBuAHQAIABEAGUAdgBlAGwAbwBwAG0AZQBuAHQAIABQAHIAbwBqAGUAYwB0ACcALgANAAoAaAB0AHQAcAA6AC8ALwB3AHcAdwAuAG8AbQBpAGMAcgBvAG4AbABhAGIALgBjAG8AbQANAAoADQAKAFQAaABpAHMAIABGAG8AbgB0ACAAUwBvAGYAdAB3AGEAcgBlACAAaQBzACAAbABpAGMAZQBuAHMAZQBkACAAdQBuAGQAZQByACAAdABoAGUAIABTAEkATAAgAE8AcABlAG4AIABGAG8AbgB0ACAATABpAGMAZQBuAHMAZQAsACAAVgBlAHIAcwBpAG8AbgAgADEALgAwAC4AIABOAG8AIABtAG8AZABpAGYAaQBjAGEAdABpAG8AbgAgAG8AZgAgAHQAaABlACAAbABpAGMAZQBuAHMAZQAgAGkAcwAgAHAAZQByAG0AaQB0AHQAZQBkACwAIABvAG4AbAB5ACAAdgBlAHIAYgBhAHQAaQBtACAAYwBvAHAAeQAgAGkAcwAgAGEAbABsAG8AdwBlAGQALgAgAFQAaABpAHMAIABsAGkAYwBlAG4AcwBlACAAaQBzACAAYwBvAHAAaQBlAGQAIABiAGUAbABvAHcALAAgAGEAbgBkACAAaQBzACAAYQBsAHMAbwAgAGEAdgBhAGkAbABhAGIAbABlACAAdwBpAHQAaAAgAGEAIABGAEEAUQAgAGEAdAA6ACAAaAB0AHQAcAA6AC8ALwBzAGMAcgBpAHAAdABzAC4AcwBpAGwALgBvAHIAZwAvAE8ARgBMAA0ACgBMAGEAdABpAG4AIAB0AHkAcABlAGYAYQBjAGUAcwAgAGEAcgBlACAAZgByAG8AbQAgAEcAZQBuAHQAaQB1AG0AIAAoAGgAdAB0AHAAOgAvAC8AcwBjAHIAaQBwAHQAcwAuAHMAaQBsAC4AbwByAGcALwBjAG0AcwAvAHMAYwByAGkAcAB0AHMALwBwAGEAZwBlAC4AcABoAHAAPwBpAHQAZQBtAF8AaQBkAD0ARwBlAG4AdABpAHUAbQApAC4AIABHAGUAbgB0AGkAdQBtACAAaQBzACAAYQAgAHQAcgBhAGQAZQBtAGEAcgBrACAAbwBmACAAUwBJAEwAIABJAG4AdABlAHIAbgBhAHQAaQBvAG4AYQBsAC4ASwBhAGwAcAB1AHIAdQBzAGgAUgBlAGcAdQBsAGEAcgBBAFYAUgBPADoAIABLAGEAbABwAHUAcgB1AHMAaABWAGUAcgBzAGkAbwBuACAAMAAuADIANQA4AAAAAwAAAAAAAP7NABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMACAACABAAAf//AAMAAQAAAAwAAAAAAAAAAQAAAAIAAQABAAAAAQAAAAoADAAOAAAAAAAAAAEAAAAKABwAHgACYmVuZwAOYm5nMgAOAAAAAAAAAAA=")
+          format("truetype");
         unicode-range: U+09E7;
         font-weight: normal;
         font-style: normal;
@@ -626,6 +636,12 @@
       <div class="drawer-item" data-page="class42">
         <span>৪২তম ক্লাস</span>
       </div>
+      <div class="drawer-item" data-page="class43">
+        <span>৪৩তম ক্লাস</span>
+      </div>
+      <div class="drawer-item" data-page="class44">
+        <span>৪৪তম ক্লাস</span>
+      </div>
     </nav>
 
     <!-- Position filter / range controls: only shown on "advanced" page -->
@@ -685,6 +701,24 @@
       <button class="tab-btn" data-tab="thin">
         <span class="ar">اَللّٰهُ</span> পাতলা করে পড়া
       </button>
+    </div>
+
+    <!-- Tab view: only shown on the 43rd class page -->
+    <div class="tabs" id="class43-tabs">
+      <button class="tab-btn active" data-tab="hah">
+        গোল 'তা' কে 'হা' পড়ার নিয়ম
+      </button>
+      <button class="tab-btn" data-tab="kharapesh">
+        গোল হা-এ খাড়া জের ও উল্টা পেশ
+      </button>
+    </div>
+
+    <!-- Tab view: only shown on the 44th class page -->
+    <div class="tabs" id="class44-tabs">
+      <button class="tab-btn active" data-tab="alif-zayeda">
+        আলিফ জায়িদাঃ
+      </button>
+      <button class="tab-btn" data-tab="ana">আনাঃ</button>
     </div>
 
     <!-- Main Display Area (shared by both pages) -->
@@ -908,6 +942,10 @@
       const tabBtns41 = class41Tabs.querySelectorAll(".tab-btn");
       const class42Tabs = document.getElementById("class42-tabs");
 
+      const class43Tabs = document.getElementById("class43-tabs");
+
+      const class44Tabs = document.getElementById("class44-tabs");
+
       let currentPage = "simple"; // "simple" | "advanced" | "class17" | "class28"
 
       // ==========================================================
@@ -937,9 +975,12 @@
       function switchPage(page) {
         currentPage = page;
         displayDiv.style.fontSize = ""; // reset size set by multi-letter mode
+        displayDiv.style.fontFamily = ""; // reset font family (class44 uses IIMArabic2)
         class30Tabs.classList.toggle("visible", page === "class30");
         class41Tabs.classList.toggle("visible", page === "class41");
         class42Tabs.classList.toggle("visible", page === "class42");
+        class43Tabs.classList.toggle("visible", page === "class43");
+        class44Tabs.classList.toggle("visible", page === "class44");
         displayDiv.classList.toggle(
           "word-mode",
           page === "class17" ||
@@ -955,7 +996,9 @@
             page === "class35" ||
             page === "class37" ||
             page === "class41" ||
-            page === "class42",
+            page === "class42" ||
+            page === "class43" ||
+            page === "class44",
         );
         if (page === "simple") {
           topbarTitle.textContent = "২৯ হরফ ভিউয়ার";
@@ -997,6 +1040,16 @@
           controlsContainer.classList.remove("visible");
           questionBox.classList.remove("visible");
           class42.select("hamza");
+        } else if (page === "class43") {
+          topbarTitle.textContent = "গোল হা";
+          controlsContainer.classList.remove("visible");
+          questionBox.classList.remove("visible");
+          selectTab43("hah");
+        } else if (page === "class44") {
+          topbarTitle.textContent = "আলিফ জায়িদা ও আনা";
+          controlsContainer.classList.remove("visible");
+          questionBox.classList.remove("visible");
+          selectTab44("alif-zayeda");
         } else if (page === "class41") {
           topbarTitle.textContent = "ইজহার";
           controlsContainer.classList.remove("visible");
@@ -1283,133 +1336,376 @@
 
       // Page 3: 17th class – words with kasra
       const class17 = createWordViewer([
-        "إِبِلِ", "سَمِعَ", "إِرَمَ",
-        "بِفِي", "بِبَنِ", "تَبِعَ",
-        "خَسِرَ", "عَمِلَ", "صَعِقَ",
-        "جَشِيَ", "رَحِمَ", "عَلِمَ",
-        "هِيَتَ", "مَلِكِ", "عِلِيّ",
-        "لَبِنِ", "كَبِرَ", "فَرِحَ",
-        "سَجِرَ", "حَفِظَ", "غَضِبَ",
-        "بَقِيَ", "شَهِدَ", "بَخِلَ",
-        "رَضِيَ", "حَمِدَ", "خَطِفَ",
-        "سَفِهَ", "قَبِلَ", "نَسِيَ",
-        "كَرِهَ", "شَرِبَ", "لَعِبَ",
+        "إِبِلِ",
+        "سَمِعَ",
+        "إِرَمَ",
+        "بِفِي",
+        "بِبَنِ",
+        "تَبِعَ",
+        "خَسِرَ",
+        "عَمِلَ",
+        "صَعِقَ",
+        "جَشِيَ",
+        "رَحِمَ",
+        "عَلِمَ",
+        "هِيَتَ",
+        "مَلِكِ",
+        "عِلِيّ",
+        "لَبِنِ",
+        "كَبِرَ",
+        "فَرِحَ",
+        "سَجِرَ",
+        "حَفِظَ",
+        "غَضِبَ",
+        "بَقِيَ",
+        "شَهِدَ",
+        "بَخِلَ",
+        "رَضِيَ",
+        "حَمِدَ",
+        "خَطِفَ",
+        "سَفِهَ",
+        "قَبِلَ",
+        "نَسِيَ",
+        "كَرِهَ",
+        "شَرِبَ",
+        "لَعِبَ",
       ]);
 
       // 33rd class – Madd-e-Munfasil (phrases)
       const class33 = createWordViewer([
-        "لَاۤ اِلٰهَ", "إِنَّاۤ اَعْطَيْنٰكَ", "مَاۤ اَغْنٰى",
-        "يَاۤ اَيُّهَا", "لَاۤ اَعْبُدُ", "وَلَاۤ اَنَا",
-        "بِمَاۤ اَرَاكَ", "مَاۤ اَصَابَ", "فِيْۤ اَحْسَنِ",
-        "فِيْۤ اَيَّامٍ", "رَبِّیْۤ اَعْلَمُ", "بَنِيْۤ اٰدَمَ",
-        "فِيْۤ اَذَانِهِمْ", "اِنِّيْۤ اُرِيْدُ", "قَاۤلُوْا اَوَلَمْ",
-        "فِيْۤ اَمْرِنَا", "قَالُوْۤا اَنُؤْمِنُ", "قَالُـوْۤا اُوْذِیْنَا",
-        "قَالُوْۤا اَرَنَا", "تُوْبُوْۤا اِلَى اللّٰهِ", "قَالُوْۤا اَیْنَ",
+        "لَاۤ اِلٰهَ",
+        "إِنَّاۤ اَعْطَيْنٰكَ",
+        "مَاۤ اَغْنٰى",
+        "يَاۤ اَيُّهَا",
+        "لَاۤ اَعْبُدُ",
+        "وَلَاۤ اَنَا",
+        "بِمَاۤ اَرَاكَ",
+        "مَاۤ اَصَابَ",
+        "فِيْۤ اَحْسَنِ",
+        "فِيْۤ اَيَّامٍ",
+        "رَبِّیْۤ اَعْلَمُ",
+        "بَنِيْۤ اٰدَمَ",
+        "فِيْۤ اَذَانِهِمْ",
+        "اِنِّيْۤ اُرِيْدُ",
+        "قَاۤلُوْا اَوَلَمْ",
+        "فِيْۤ اَمْرِنَا",
+        "قَالُوْۤا اَنُؤْمِنُ",
+        "قَالُـوْۤا اُوْذِیْنَا",
+        "قَالُوْۤا اَرَنَا",
+        "تُوْبُوْۤا اِلَى اللّٰهِ",
+        "قَالُوْۤا اَیْنَ",
       ]);
 
       // 37th class – Ikhfa Ghunnah
       const class37 = createWordViewer([
-        "تَالٍ فِيْهِ", "صَفًّا صَفًّا", "قَوْلٍ سَدِيْدٍ",
-        "مَكَانٍ قَرِيْبٍ", "كَأْسًا دِهَاقًا", "قَوْلًا سَدِيْدًا",
-        "قَوْمٌ ظَالِمُوْنَ", "قَوْمٌ طَاغُوْنَ", "عَذَابٌ قَرِيْبٌ",
-        "عَذَابٌ ضِعْفٌ", "كُنْتُمْ", "أَنْتَ",
-        "مَنْ جَآءَ", "أَنْجَيْنٰكُمْ", "مَنْ ثَقُلَتْ",
-        "أَنْذَرْنٰكُمْ", "مِنْ دُوْنِهٖ", "اَلْإِنْسَانَ",
-        "مِنْ زَوَالٍ", "مِنْ شَرِّ", "فَانْتَهَوْا",
+        "تَالٍ فِيْهِ",
+        "صَفًّا صَفًّا",
+        "قَوْلٍ سَدِيْدٍ",
+        "مَكَانٍ قَرِيْبٍ",
+        "كَأْسًا دِهَاقًا",
+        "قَوْلًا سَدِيْدًا",
+        "قَوْمٌ ظَالِمُوْنَ",
+        "قَوْمٌ طَاغُوْنَ",
+        "عَذَابٌ قَرِيْبٌ",
+        "عَذَابٌ ضِعْفٌ",
+        "كُنْتُمْ",
+        "أَنْتَ",
+        "مَنْ جَآءَ",
+        "أَنْجَيْنٰكُمْ",
+        "مَنْ ثَقُلَتْ",
+        "أَنْذَرْنٰكُمْ",
+        "مِنْ دُوْنِهٖ",
+        "اَلْإِنْسَانَ",
+        "مِنْ زَوَالٍ",
+        "مِنْ شَرِّ",
+        "فَانْتَهَوْا",
         "مَنْ كَانَ",
       ]);
 
       // 35th class – Madd-e-Lazim Kalimi Muthaqqal
       const class35 = createWordViewer([
-        "دَآبَّةٌ", "حَآجَّ", "اَلصَّآخَّةُ", "اَلطَّآمَّةُ",
-        "اَلضَّآلِّيْنَ", "لَضَآلُّوْنَ", "اَلْحَآقَّةُ", "مَا الْحَآقَّةُ",
-        "كَآفَّةً", "جَآ نٌّ", "تَاْمُرُوْٓنِّیْ", "اَتُحَآجُّوْٓنِّیْ",
-        "وَ لَا تَحٰٓضُّوْنَ", "وَالصَّآفَّاتِ",
+        "دَآبَّةٌ",
+        "حَآجَّ",
+        "اَلصَّآخَّةُ",
+        "اَلطَّآمَّةُ",
+        "اَلضَّآلِّيْنَ",
+        "لَضَآلُّوْنَ",
+        "اَلْحَآقَّةُ",
+        "مَا الْحَآقَّةُ",
+        "كَآفَّةً",
+        "جَآ نٌّ",
+        "تَاْمُرُوْٓنِّیْ",
+        "اَتُحَآجُّوْٓنِّیْ",
+        "وَ لَا تَحٰٓضُّوْنَ",
+        "وَالصَّآفَّاتِ",
       ]);
 
       // 25th class – Safir
       const class25 = createWordViewer([
-        "فَاصْبِرْ", "أَصْحَابُ", "صُحُفًا", "صِرَاطَ", "صَبَرَ", "يَسَّمَّعُوْنَ",
-        "اَلسَّمَاءِ", "اَلسَّلَامُ", "بِسْمِ", "اَلْمُسْتَقِيْمَ", "أَسْلَمَ", "سُبُلًا",
-        "سِرَاجًا", "سَمِعَ", "اَلزَّيْتُوْنِ", "اَلْمُزَّمِّلُ", "اَلزَّكَاةَ", "يَزْدَادُوْا",
-        "رِزْقًا", "أَزْوَاجًا", "زُبُرًا", "زِيْنَةً", "زَعَمْتُمْ",
+        "فَاصْبِرْ",
+        "أَصْحَابُ",
+        "صُحُفًا",
+        "صِرَاطَ",
+        "صَبَرَ",
+        "يَسَّمَّعُوْنَ",
+        "اَلسَّمَاءِ",
+        "اَلسَّلَامُ",
+        "بِسْمِ",
+        "اَلْمُسْتَقِيْمَ",
+        "أَسْلَمَ",
+        "سُبُلًا",
+        "سِرَاجًا",
+        "سَمِعَ",
+        "اَلزَّيْتُوْنِ",
+        "اَلْمُزَّمِّلُ",
+        "اَلزَّكَاةَ",
+        "يَزْدَادُوْا",
+        "رِزْقًا",
+        "أَزْوَاجًا",
+        "زُبُرًا",
+        "زِيْنَةً",
+        "زَعَمْتُمْ",
       ]);
 
       // 24th class – Isti'la
       const class24 = createWordViewer([
-        "طَبَقًا", "خَلَقَ", "ضَرَبَ", "غَفُوْرٌ", "الصَّادِقِيْنَ", "ظَلَمَ",
-        "قَدَرَ", "مَرِضْتُ", "خَبِيْرٌ", "صَبَرَ", "غَلَبَتْ", "الْقَارِعَةُ",
-        "ظُلُمَاتٌ", "طَيِّبَاتٍ", "يَخْرُجُ", "نَصْرٌ", "يَضْرِبُ", "يَغْفِرُ",
-        "صِرَاطَ", "يَقْرَأُ", "يَظْلِمُوْنَ", "خَائِفِيْنَ", "مِصْرَ", "فَضْلٌ",
-        "غَائِبِيْنَ", "يَطْمَعُ", "قُلُوْبٌ", "حَافِظِيْنَ", "مُخْتَلِفٌ", "صَلَاةٌ",
-        "ضَحِكَ", "مَغْفِرَةٌ", "طَلَعَتْ", "حَقٌّ", "عَظِيْمٌ",
+        "طَبَقًا",
+        "خَلَقَ",
+        "ضَرَبَ",
+        "غَفُوْرٌ",
+        "الصَّادِقِيْنَ",
+        "ظَلَمَ",
+        "قَدَرَ",
+        "مَرِضْتُ",
+        "خَبِيْرٌ",
+        "صَبَرَ",
+        "غَلَبَتْ",
+        "الْقَارِعَةُ",
+        "ظُلُمَاتٌ",
+        "طَيِّبَاتٍ",
+        "يَخْرُجُ",
+        "نَصْرٌ",
+        "يَضْرِبُ",
+        "يَغْفِرُ",
+        "صِرَاطَ",
+        "يَقْرَأُ",
+        "يَظْلِمُوْنَ",
+        "خَائِفِيْنَ",
+        "مِصْرَ",
+        "فَضْلٌ",
+        "غَائِبِيْنَ",
+        "يَطْمَعُ",
+        "قُلُوْبٌ",
+        "حَافِظِيْنَ",
+        "مُخْتَلِفٌ",
+        "صَلَاةٌ",
+        "ضَحِكَ",
+        "مَغْفِرَةٌ",
+        "طَلَعَتْ",
+        "حَقٌّ",
+        "عَظِيْمٌ",
       ]);
 
       // 22nd class – Tashdeed
       const class22 = createWordViewer([
-        "كُلَّ", "مَسَّ", "سِرَّ", "شَرَّ", "حَتَّى", "تَوَلَّى",
-        "تَزَكَّى", "تَصَلَّى", "وَفَّى", "سَوَّى", "عَلَّمَ", "حَرَّمَ",
-        "سَخَّرَ", "سَلَّمَ", "فَكَّرَ", "يُيَسِّرُ", "يَتَذَكَّرُ", "عِلِّيُّونَ",
-        "غَفَّارٌ", "عَفُوٌّ", "غَنِيٌّ", "عَلِيٌّ", "خَفِيٌّ", "وَلِيٌّ",
-        "إِيَّاكَ", "مُذَكِّرٌ", "أَيَّانَ", "شَكٍّ", "حِلَّ", "صَفًّا",
-        "وَلَّى", "تَوَكَّلَ", "وَالتِّينِ", "بِالصَّبْرِ", "مَآلطَّارِقُ", "اَبَّ",
-        "كَذَّبَ", "رَبِّكَ", "حَلَّلَ", "حُرِّمَ",
+        "كُلَّ",
+        "مَسَّ",
+        "سِرَّ",
+        "شَرَّ",
+        "حَتَّى",
+        "تَوَلَّى",
+        "تَزَكَّى",
+        "تَصَلَّى",
+        "وَفَّى",
+        "سَوَّى",
+        "عَلَّمَ",
+        "حَرَّمَ",
+        "سَخَّرَ",
+        "سَلَّمَ",
+        "فَكَّرَ",
+        "يُيَسِّرُ",
+        "يَتَذَكَّرُ",
+        "عِلِّيُّونَ",
+        "غَفَّارٌ",
+        "عَفُوٌّ",
+        "غَنِيٌّ",
+        "عَلِيٌّ",
+        "خَفِيٌّ",
+        "وَلِيٌّ",
+        "إِيَّاكَ",
+        "مُذَكِّرٌ",
+        "أَيَّانَ",
+        "شَكٍّ",
+        "حِلَّ",
+        "صَفًّا",
+        "وَلَّى",
+        "تَوَكَّلَ",
+        "وَالتِّينِ",
+        "بِالصَّبْرِ",
+        "مَآلطَّارِقُ",
+        "اَبَّ",
+        "كَذَّبَ",
+        "رَبِّكَ",
+        "حَلَّلَ",
+        "حُرِّمَ",
       ]);
 
       // 19th class – spelling with harakat
       const class19 = createWordViewer([
-        "ضُرِعَ", "خُلِقَ", "جُعِلَ", "طُبِعَ", "كُتِبَ", "رُزِقَ",
-        "عُصِرَ", "نُصِرَ", "ظُلِمَ", "قُرِئَ", "فُتِحَ", "ضُرِبَ",
-        "فُقِدَ", "حُشِرَ", "قُتِلَ", "كُرِهَ", "بُعِثَ", "سُئِلَ",
-        "نُسِخَ", "غُلِبَ", "حُمِلَ", "حُمِدَ", "وُجِدَ", "عُلِمَ",
-        "صُنِعَ", "كُلِمَ", "مُلِكَ", "خُتِمَ", "فَرِحَ", "بُدِعَ",
-        "ذُبِحَ", "سَمِعَ", "بَصِرُ",
+        "ضُرِعَ",
+        "خُلِقَ",
+        "جُعِلَ",
+        "طُبِعَ",
+        "كُتِبَ",
+        "رُزِقَ",
+        "عُصِرَ",
+        "نُصِرَ",
+        "ظُلِمَ",
+        "قُرِئَ",
+        "فُتِحَ",
+        "ضُرِبَ",
+        "فُقِدَ",
+        "حُشِرَ",
+        "قُتِلَ",
+        "كُرِهَ",
+        "بُعِثَ",
+        "سُئِلَ",
+        "نُسِخَ",
+        "غُلِبَ",
+        "حُمِلَ",
+        "حُمِدَ",
+        "وُجِدَ",
+        "عُلِمَ",
+        "صُنِعَ",
+        "كُلِمَ",
+        "مُلِكَ",
+        "خُتِمَ",
+        "فَرِحَ",
+        "بُدِعَ",
+        "ذُبِحَ",
+        "سَمِعَ",
+        "بَصِرُ",
       ]);
 
       // Page 4: 28th class – words with madd-e-badal
       const class28 = createWordViewer([
-        "اٰمَنَ", "اٰدَمُ", "اٰتَى",
-        "اٰيٰتٍ", "اٰخِرُ", "اٰلَ",
-        "اٰمِنِينَ", "اٰثَارِ", "اٰذَانِهِمْ",
-        "إِيْمَانًا", "إِيْتَاءِ", "إِيْجَادِ",
-        "إِيْمَانُكُمْ", "إِيْثَارًا", "إِيْتٰمِ",
-        "بِإِيْمٰنِهِمْ", "لِإِيْلٰفِ", "إِيْمَانِهِمْ",
-        "بِإِيْمٰنِكُمْ", "أُوْمِنَ", "أُوْذِيْنَا",
-        "أُوْتِيَ", "أُوْلِيْ", "أُوْتِيْتُمْ",
-        "أُوْمِنُ", "أُوْتُوا", "أُوْذُوا",
+        "اٰمَنَ",
+        "اٰدَمُ",
+        "اٰتَى",
+        "اٰيٰتٍ",
+        "اٰخِرُ",
+        "اٰلَ",
+        "اٰمِنِينَ",
+        "اٰثَارِ",
+        "اٰذَانِهِمْ",
+        "إِيْمَانًا",
+        "إِيْتَاءِ",
+        "إِيْجَادِ",
+        "إِيْمَانُكُمْ",
+        "إِيْثَارًا",
+        "إِيْتٰمِ",
+        "بِإِيْمٰنِهِمْ",
+        "لِإِيْلٰفِ",
+        "إِيْمَانِهِمْ",
+        "بِإِيْمٰنِكُمْ",
+        "أُوْمِنَ",
+        "أُوْذِيْنَا",
+        "أُوْتِيَ",
+        "أُوْلِيْ",
+        "أُوْتِيْتُمْ",
+        "أُوْمِنُ",
+        "أُوْتُوا",
+        "أُوْذُوا",
       ]);
 
       // Page 5: 29th class – words ending with tanwin fatha
-      const class29 = createWordViewer([
-        "كِتَابًا", "شَيْئًا", "رَحِيمًا",
-        "عَلِيمًا", "حَكِيمًا", "غَفُورًا",
-        "شَكُورًا", "بَصِيرًا", "سَمِيعًا",
-        "كَيْدًا", "صَوْمًا", "زَوْجًا",
-        "حِسَابًا", "لِبَاسًا", "صَوَابًا",
-        "كِرَامًا", "سُبَاتًا", "أَوْتَادًا",
-        "أَزْوَاجًا", "عِوَجًا", "قَيِّمًا",
-        "مَآبًا", "طَبَقًا", "فَوْجًا",
-        "نَبَاتًا", "مَفَازًا", "أَفْوَاجًا",
-      ].map(withWaqf));
+      const class29 = createWordViewer(
+        [
+          "كِتَابًا",
+          "شَيْئًا",
+          "رَحِيمًا",
+          "عَلِيمًا",
+          "حَكِيمًا",
+          "غَفُورًا",
+          "شَكُورًا",
+          "بَصِيرًا",
+          "سَمِيعًا",
+          "كَيْدًا",
+          "صَوْمًا",
+          "زَوْجًا",
+          "حِسَابًا",
+          "لِبَاسًا",
+          "صَوَابًا",
+          "كِرَامًا",
+          "سُبَاتًا",
+          "أَوْتَادًا",
+          "أَزْوَاجًا",
+          "عِوَجًا",
+          "قَيِّمًا",
+          "مَآبًا",
+          "طَبَقًا",
+          "فَوْجًا",
+          "نَبَاتًا",
+          "مَفَازًا",
+          "أَفْوَاجًا",
+        ].map(withWaqf),
+      );
 
       // Page 6: 30th class – words with fatha/damma patterns
-      const class30Words = createWordViewer([
-        "فَلَقِ", "وَقَبَ", "عُقَدِ",
-        "حَسَدَ", "لَهَبٍ", "كَسَبَ",
-        "مَسَدٍ", "اَحَدٌ", "صَمَدُ",
-        "وَلَدٌ", "مٰلِكِ", "عَمَلٍ",
-        "خَلَقَ", "كُتُبٌ", "رُسُلٌ",
-        "قَدَرٍ", "بَلَدٍ", "جَمَعَ",
-        "نَزَلَ", "بَشَرٌ", "شَجَرٍ",
-        "حَرَجٌ", "مَرَضٌ", "سَقَرُ",
-        "نَهُرٌ", "عَنَبٍ", "قَسَمٌ",
-        "أَنَفٍ", "نَفَرٌ",
-      ].map(withWaqf));
+      const class30Words = createWordViewer(
+        [
+          "فَلَقِ",
+          "وَقَبَ",
+          "عُقَدِ",
+          "حَسَدَ",
+          "لَهَبٍ",
+          "كَسَبَ",
+          "مَسَدٍ",
+          "اَحَدٌ",
+          "صَمَدُ",
+          "وَلَدٌ",
+          "مٰلِكِ",
+          "عَمَلٍ",
+          "خَلَقَ",
+          "كُتُبٌ",
+          "رُسُلٌ",
+          "قَدَرٍ",
+          "بَلَدٍ",
+          "جَمَعَ",
+          "نَزَلَ",
+          "بَشَرٌ",
+          "شَجَرٍ",
+          "حَرَجٌ",
+          "مَرَضٌ",
+          "سَقَرُ",
+          "نَهُرٌ",
+          "عَنَبٍ",
+          "قَسَمٌ",
+          "أَنَفٍ",
+          "نَفَرٌ",
+        ].map(withWaqf),
+      );
 
       // 30th class, tab 1: Leen letters (waw-leen, then yaa-leen)
       const class30Letters = createWordViewer([
-        "بَوْ", "تَوْ", "ثَوْ", "جَوْ", "حَوْ", "خَوْ", "دَوْ", "ذَوْ", "رَوْ",
-        "بَيْ", "تَيْ", "ثَيْ", "جَيْ", "حَيْ", "خَيْ", "دَيْ", "ذَيْ", "رَيْ",
+        "بَوْ",
+        "تَوْ",
+        "ثَوْ",
+        "جَوْ",
+        "حَوْ",
+        "خَوْ",
+        "دَوْ",
+        "ذَوْ",
+        "رَوْ",
+        "بَيْ",
+        "تَيْ",
+        "ثَيْ",
+        "جَيْ",
+        "حَيْ",
+        "خَيْ",
+        "دَيْ",
+        "ذَيْ",
+        "رَيْ",
       ]);
 
       // 30th class page = two tabs, each with its own random viewer
@@ -1443,32 +1739,69 @@
       );
 
       // Page 7: 31st class – Madd-e-Leen (waqf-e-taam mark after each word)
-      const class31 = createWordViewer([
-        "اَلْغَيْبُ", "اَلْخَيْرُ", "اَلْبَيْعُ",
-        "اَلْيَوْمُ", "اَلْقَوْلُ", "اَلْخَوْفُ",
-        "اَلصَّيْفِ", "اَلْبَيْتِ", "اَلْيَوْمِ",
-        "اَلْمَوْتِ",
-        "قُرَيْشٍ", "رَيْبٍ", "شَيْءٍ",
-        "عَيْنَيْنِ", "خَيْرٌ", "الَّيْلِ",
-        "عَلَيْهِ", "بَيْنِ",
-        "خَوْفٍ", "نَوْمٌ", "قَوْمٍ",
-        "قَوْلٌ", "حَوْلِ", "سَوْفَ",
-        "نَوْحٍ", "ثَوْبٍ", "لَوْحٍ",
-      ].map(withWaqf));
+      const class31 = createWordViewer(
+        [
+          "اَلْغَيْبُ",
+          "اَلْخَيْرُ",
+          "اَلْبَيْعُ",
+          "اَلْيَوْمُ",
+          "اَلْقَوْلُ",
+          "اَلْخَوْفُ",
+          "اَلصَّيْفِ",
+          "اَلْبَيْتِ",
+          "اَلْيَوْمِ",
+          "اَلْمَوْتِ",
+          "قُرَيْشٍ",
+          "رَيْبٍ",
+          "شَيْءٍ",
+          "عَيْنَيْنِ",
+          "خَيْرٌ",
+          "الَّيْلِ",
+          "عَلَيْهِ",
+          "بَيْنِ",
+          "خَوْفٍ",
+          "نَوْمٌ",
+          "قَوْمٍ",
+          "قَوْلٌ",
+          "حَوْلِ",
+          "سَوْفَ",
+          "نَوْحٍ",
+          "ثَوْبٍ",
+          "لَوْحٍ",
+        ].map(withWaqf),
+      );
 
       // 41st class – Izhar, three tabs (each with its own random viewer)
       const class41Viewers = {
         halqi: createWordViewer([
-          "مَنْ اٰمَنَ", "مِنْهُمْ", "عَزِيْزٌ حَكِيْمٌ", "مَنْ خَفَّتْ",
-          "أَنْعَمْتَ", "مِنْ غِلٍّ", "عَذَابٌ عَظِيْمٌ", "إِنْ هُوَ",
+          "مَنْ اٰمَنَ",
+          "مِنْهُمْ",
+          "عَزِيْزٌ حَكِيْمٌ",
+          "مَنْ خَفَّتْ",
+          "أَنْعَمْتَ",
+          "مِنْ غِلٍّ",
+          "عَذَابٌ عَظِيْمٌ",
+          "إِنْ هُوَ",
         ]),
         mutlaq: createWordViewer([
-          "اَلدُّنْيَا", "بُنْيَانٌ", "قِنْوَانٌ", "صِنْوَانٌ",
-          "بُنْيَانَهُمْ", "صِنْوَانٍ", "بُنْيَانَهُ", "دُنْيَاهُمْ",
+          "اَلدُّنْيَا",
+          "بُنْيَانٌ",
+          "قِنْوَانٌ",
+          "صِنْوَانٌ",
+          "بُنْيَانَهُمْ",
+          "صِنْوَانٍ",
+          "بُنْيَانَهُ",
+          "دُنْيَاهُمْ",
         ]),
         shafawi: createWordViewer([
-          "اَلْحَمْدُ", "أَلَمْ تَرَ", "أَلَمْ يَجْعَلْ", "لَمْ يَلِدْ",
-          "وَلَمْ يُوْلَدْ", "لَكُمْ دِيْنُكُمْ", "لَهُمْ فِيْهَا", "أَنْتُمْ عَابِدُوْنَ",
+          "اَلْحَمْدُ",
+          "أَلَمْ تَرَ",
+          "أَلَمْ يَجْعَلْ",
+          "لَمْ يَلِدْ",
+          "وَلَمْ يُوْلَدْ",
+          "لَكُمْ دِيْنُكُمْ",
+          "لَهُمْ فِيْهَا",
+          "أَنْتُمْ عَابِدُوْنَ",
         ]),
       };
       const class41 = (() => {
@@ -1500,6 +1833,11 @@
         b.addEventListener("click", () => selectTab41(b.dataset.tab)),
       );
 
+      const tabBtns43 = class43Tabs.querySelectorAll(".tab-btn");
+      tabBtns43.forEach((b) =>
+        b.addEventListener("click", () => selectTab43(b.dataset.tab)),
+      );
+
       // Reusable tab page: one random viewer per tab
       function createTabbedPage(tabsEl, viewers) {
         const btns = tabsEl.querySelectorAll(".tab-btn");
@@ -1525,19 +1863,175 @@
       // 42nd class – Hamza, Allah (thick) and Allah (thin), three tabs
       const class42 = createTabbedPage(class42Tabs, {
         hamza: createWordViewer([
-          "مُؤْمِنُوْنَ", "بِئْسَ", "جِئْتَ", "مُؤْصَدَةٌ",
-          "يَأْكُلُوْنَ", "تُؤْوِيْ", "اَلْبَأْسِ", "يَأْمُرُوْنَ",
+          "مُؤْمِنُوْنَ",
+          "بِئْسَ",
+          "جِئْتَ",
+          "مُؤْصَدَةٌ",
+          "يَأْكُلُوْنَ",
+          "تُؤْوِيْ",
+          "اَلْبَأْسِ",
+          "يَأْمُرُوْنَ",
         ]),
         thick: createWordViewer([
-          "اَللّٰهُ اَكْبَرُ", "رَسُوْلُ اللّٰهِ", "وَمَا اللّٰهُ", "قُلْ هُوَ اللّٰهُ",
-          "أَسْتَغْفِرُ اللّٰهَ", "سُبْحَانَ اللّٰهِ", "إِنَّ اللّٰهَ", "نَصْرُ اللّٰهِ",
+          "اَللّٰهُ اَكْبَرُ",
+          "رَسُوْلُ اللّٰهِ",
+          "وَمَا اللّٰهُ",
+          "قُلْ هُوَ اللّٰهُ",
+          "أَسْتَغْفِرُ اللّٰهَ",
+          "سُبْحَانَ اللّٰهِ",
+          "إِنَّ اللّٰهَ",
+          "نَصْرُ اللّٰهِ",
         ]),
         thin: createWordViewer([
-          "بِسْمِ اللّٰهِ", "أَعُوْذُ بِاللّٰهِ", "الْحَمْدُ لِلّٰهِ", "فِيْ دِيْنِ اللّٰهِ",
-          "إِنَّا لِلّٰهِ", "مِنْ دُوْنِ اللّٰهِ", "مِنْ عِنْدِ اللّٰهِ", "فِيْ سَبِيْلِ اللّٰهِ",
-          "بِإِذْنِ اللّٰهِ", "اٰیٰتِ اللّٰهِ", "أَمْرِ اللّٰهِ", "قُلِ اللّٰهُمَّ",
+          "بِسْمِ اللّٰهِ",
+          "أَعُوْذُ بِاللّٰهِ",
+          "اَلْحَمْدُ لِلّٰهِ",
+          "فِيْ دِيْنِ اللّٰهِ",
+          "إِنَّا لِلّٰهِ",
+          "مِنْ دُوْنِ اللّٰهِ",
+          "مِنْ عِنْدِ اللّٰهِ",
+          "فِيْ سَبِيْلِ اللّٰهِ",
+          "بِإِذْنِ اللّٰهِ",
+          "اٰیٰتِ اللّٰهِ",
+          "أَمْرِ اللّٰهِ",
+          "قُلِ اللّٰهُمَّ",
         ]),
       });
+
+      // 43rd class – Gol Ha, two tabs (waqf after each word)
+      const class43Viewers = {
+        hah: createWordViewer(
+          [
+            "فِئَةٌ",
+            "اَلْقَارِعَةُ",
+            "لُمَزَةٍ",
+            "نَارًا حَامِيَةً",
+            "زَجْرَةٌ",
+            "سَفَرَةٍ",
+            "عَالِيَةٌ",
+            "اَلْحُطَمَةِ",
+            "عِيشَةٍ",
+            "هُمَزَةٍ",
+            "رَاضِيَةٍ",
+            "بَرَرَةٍ",
+          ].map(withWaqf),
+        ),
+        kharapesh: createWordViewer(
+          [
+            "لَهٗ",
+            "كُتُبُهٗ",
+            "خَتَمَهٗ",
+            "يَرَهٗ",
+            "مَعَهٗ",
+            "عَمَلُهٗ",
+            "اٰيَاتِهٖ",
+            "كُتُبِهٖ",
+            "رُسُلِهٖ",
+            "مِن دُونِهٖ",
+            "خَلِيلِهٖ",
+            "عِبَادِهٖ",
+          ].map(withWaqf),
+        ),
+      };
+      const class43 = (() => {
+        let active = class43Viewers.hah;
+        return {
+          setTab(name) {
+            active = class43Viewers[name] || class43Viewers.hah;
+            active.reset();
+          },
+          reset() {
+            active.reset();
+          },
+          next() {
+            active.next();
+          },
+          prev() {
+            active.prev();
+          },
+        };
+      })();
+
+      function selectTab43(name) {
+        const btns = class43Tabs.querySelectorAll(".tab-btn");
+        btns.forEach((b) =>
+          b.classList.toggle("active", b.dataset.tab === name),
+        );
+        class43.setTab(name);
+      }
+
+      // 44th class – Alif Zayeda & Ana, two tabs
+      const class44Viewers = {
+        "alif-zayeda": createWordViewer([
+          "لٰكِنَّا۠ هُوَ اللّٰهُ رَبِّیْ",
+          "اَلظُّنُوْنَا۠۝هُنَالِكَ",
+          "سَلٰسِلَا۠ وَ اَغْلٰلًا",
+          "اَلرَّسُوْلَا۠۝وَ قَالُوْا",
+          "قَوَارِیْرَا۠",
+          "اَلسَّبِیْلَا۠",
+          "ثَمُوْدَا۟ كَفَرُوْا۟",
+          "لَنْ نَّدْعُوَا۟",
+          "لِتَتْلُوَا۟ عَلَیْهِمُ",
+          "لِیَبْلُوَا۟ بَعْضَكُمْ",
+          "وَ نَبْلُوَا۟ اَخْبَارَكُمْ",
+          "یَتْلُوْا۟ عَلَیْهِمْ",
+        ]),
+        ana: createWordViewer([
+          "وَلَاۤ اَنَا عَابِدٌ",
+          "قَالَ اَنَا اُحْيٖ",
+          "اِنَّنِيْۤ اَنَا اللّٰهُ",
+          "اِنْ اَنَا اِلَّا نَذِيْرٌ",
+          "وَاَنَا اَوَّلُ",
+          "وَاَنَا رَبُّكُمْ",
+          "اَنَا خَيْرٌ",
+          "وَاَنَا اَعْلَمُ",
+          "جَآءَنَا",
+          "اَبْنَآءَنَا",
+          "نِسَآءَنَا",
+          "اٰبَآءَنَا",
+          "وَاَنَابُوْۤا اِلَى اللّٰهِ",
+          "اَنَابَ",
+          "وَاَنَاسِيَّ",
+          "الْاَ نَامِلَ",
+        ]),
+      };
+      const class44 = (() => {
+        let active = class44Viewers["alif-zayeda"];
+        return {
+          setTab(name) {
+            active = class44Viewers[name] || class44Viewers["alif-zayeda"];
+            active.reset();
+          },
+          reset() {
+            active.reset();
+          },
+          next() {
+            active.next();
+          },
+          prev() {
+            active.prev();
+          },
+        };
+      })();
+
+      function selectTab44(name) {
+        const btns = class44Tabs.querySelectorAll(".tab-btn");
+        btns.forEach((b) =>
+          b.classList.toggle("active", b.dataset.tab === name),
+        );
+        class44.setTab(name);
+        // alif-zayeda uses IIMArabic2, ana uses default IIMArabic
+        if (name === "alif-zayeda") {
+          displayDiv.style.fontFamily = '"IIMArabic2", "IIMArabic", serif';
+        } else {
+          displayDiv.style.fontFamily = '"IIMArabic", serif';
+        }
+      }
+
+      const tabBtns44 = class44Tabs.querySelectorAll(".tab-btn");
+      tabBtns44.forEach((b) =>
+        b.addEventListener("click", () => selectTab44(b.dataset.tab)),
+      );
 
       // ==========================================================
       // Shared swipe + keyboard navigation, routed to active page
@@ -1553,6 +2047,8 @@
         if (currentPage === "class25") return class25;
         if (currentPage === "class41") return class41;
         if (currentPage === "class42") return class42;
+        if (currentPage === "class43") return class43;
+        if (currentPage === "class44") return class44;
         if (currentPage === "simple") return simple;
         if (currentPage === "class30") return class30;
         if (currentPage === "class29") return class29;
