@@ -1111,7 +1111,7 @@
         if (direction === "right") displayDiv.classList.add("slide-from-right");
         else if (direction === "left")
           displayDiv.classList.add("slide-from-left");
-        fitText();
+        fitTextWhenReady();
       }
 
       // Shrink the text (never enlarge) so long words fit on one line
@@ -1125,6 +1125,17 @@
             Math.floor((base * avail * 0.97) / w) + "px";
         }
       }
+
+      // Ensure text fits after fonts are loaded
+      function fitTextWhenReady() {
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(fitText);
+        } else {
+          // Fallback for older browsers
+          requestAnimationFrame(() => requestAnimationFrame(fitText));
+        }
+      }
+
       window.addEventListener("resize", fitText);
 
       // ==========================================================
@@ -2026,6 +2037,7 @@
         } else {
           displayDiv.style.fontFamily = '"IIMArabic", serif';
         }
+        fitTextWhenReady();
       }
 
       const tabBtns44 = class44Tabs.querySelectorAll(".tab-btn");
