@@ -642,6 +642,9 @@
       <div class="drawer-item" data-page="class44">
         <span>৪৪তম ক্লাস</span>
       </div>
+      <div class="drawer-item" data-page="class45">
+        <span>৪৫তম ক্লাস</span>
+      </div>
     </nav>
 
     <!-- Position filter / range controls: only shown on "advanced" page -->
@@ -719,6 +722,14 @@
         আলিফ জায়িদাঃ
       </button>
       <button class="tab-btn" data-tab="ana">আনাঃ</button>
+    </div>
+
+    <!-- Tab view: only shown on the 45th class page -->
+    <div class="tabs" id="class45-tabs">
+      <button class="tab-btn active" data-tab="ra-sakin">র সাকিনঃ</button>
+      <button class="tab-btn" data-tab="khali-ya">খালি 'ইয়া':</button>
+      <button class="tab-btn" data-tab="hamza-wasli">হামযায়ে ওয়াসলি ও লামে তা'রীফ:</button>
+      <button class="tab-btn" data-tab="tashdeed">আয়াতের শুরুতে তাশদীদযুক্ত হরফ:</button>
     </div>
 
     <!-- Main Display Area (shared by both pages) -->
@@ -946,6 +957,8 @@
 
       const class44Tabs = document.getElementById("class44-tabs");
 
+      const class45Tabs = document.getElementById("class45-tabs");
+
       let currentPage = "simple"; // "simple" | "advanced" | "class17" | "class28"
 
       // ==========================================================
@@ -974,6 +987,18 @@
 
       function switchPage(page) {
         currentPage = page;
+        // Save current page so refresh keeps the same page
+        try {
+          localStorage.setItem("iqraCurrentPage", page);
+        } catch (e) {
+          // localStorage may be unavailable; ignore
+        }
+        // Reflect the page in the URL hash (e.g. #class45)
+        if (page === "simple") {
+          history.replaceState(null, "", location.pathname + location.search);
+        } else {
+          history.replaceState(null, "", "#" + page);
+        }
         displayDiv.style.fontSize = ""; // reset size set by multi-letter mode
         displayDiv.style.fontFamily = ""; // reset font family (class44 uses IIMArabic2)
         class30Tabs.classList.toggle("visible", page === "class30");
@@ -981,6 +1006,7 @@
         class42Tabs.classList.toggle("visible", page === "class42");
         class43Tabs.classList.toggle("visible", page === "class43");
         class44Tabs.classList.toggle("visible", page === "class44");
+        class45Tabs.classList.toggle("visible", page === "class45");
         displayDiv.classList.toggle(
           "word-mode",
           page === "class17" ||
@@ -998,7 +1024,8 @@
             page === "class41" ||
             page === "class42" ||
             page === "class43" ||
-            page === "class44",
+            page === "class44" ||
+            page === "class45",
         );
         if (page === "simple") {
           topbarTitle.textContent = "২৯ হরফ ভিউয়ার";
@@ -1050,6 +1077,11 @@
           controlsContainer.classList.remove("visible");
           questionBox.classList.remove("visible");
           selectTab44("alif-zayeda");
+        } else if (page === "class45") {
+          topbarTitle.textContent = "র সাকিন, খালি ইয়া, হামযায়ে ওয়াসলি ও তাশদীদ";
+          controlsContainer.classList.remove("visible");
+          questionBox.classList.remove("visible");
+          selectTab45("ra-sakin");
         } else if (page === "class41") {
           topbarTitle.textContent = "ইজহার";
           controlsContainer.classList.remove("visible");
@@ -2045,6 +2077,58 @@
         b.addEventListener("click", () => selectTab44(b.dataset.tab)),
       );
 
+      // 45th class – Ra sakin, Khali ya, Hamza wasli, Tashdeed (four tabs)
+      const class45Viewers = {
+        "ra-sakin": createWordViewer([
+          "اَرْسَلَ", "يَرْضَوْنَ", "مُرْسَلُوْنَ", "اَلْقُرْاٰنُ", "قِرْطَاسٍ",
+          "مِرْصَادًا", "فِرْعَوْنَ", "تُنْذِرْهُمْ", "مِرْيَةٍ", "فَبَشِّرْهُمْ",
+        ]),
+        "khali-ya": createWordViewer([
+          "مُوْسَى الْكِتٰبَ", "اَلْهُدٰى", "مُوْسٰى", "عِيْسٰى", "يَحْيٰى",
+        ]),
+        "hamza-wasli": createWordViewer([
+          "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ", "الْحَمْدُ", "الْرَّحْمَٰنِ",
+          "الْكِتَابُ", "الْعَالَمِيْنَ", "الْمُسْتَقِيمَ", "الْمُتَّقِينَ",
+        ]),
+        "tashdeed": createWordViewer([
+          "عَظِيْمًا ۝ مُّحَمَّدٌ", "الْاَلْبَابِ ۝ لِّلَّذِيْنَ",
+          "مُّحَمَّدٌ", "رَّسُوْلٌ", "مَّثَلُ", "لِّلَّذِيْنَ", "يَّوْمَ",
+          "مُّتَّكِـِٕيْنَ",
+        ]),
+      };
+      const class45 = (() => {
+        let active = class45Viewers["ra-sakin"];
+        return {
+          setTab(name) {
+            active = class45Viewers[name] || class45Viewers["ra-sakin"];
+            active.reset();
+          },
+          reset() {
+            active.reset();
+          },
+          next() {
+            active.next();
+          },
+          prev() {
+            active.prev();
+          },
+        };
+      })();
+
+      function selectTab45(name) {
+        const btns = class45Tabs.querySelectorAll(".tab-btn");
+        btns.forEach((b) =>
+          b.classList.toggle("active", b.dataset.tab === name),
+        );
+        class45.setTab(name);
+        fitTextWhenReady();
+      }
+
+      const tabBtns45 = class45Tabs.querySelectorAll(".tab-btn");
+      tabBtns45.forEach((b) =>
+        b.addEventListener("click", () => selectTab45(b.dataset.tab)),
+      );
+
       // ==========================================================
       // Shared swipe + keyboard navigation, routed to active page
       // ==========================================================
@@ -2061,6 +2145,7 @@
         if (currentPage === "class42") return class42;
         if (currentPage === "class43") return class43;
         if (currentPage === "class44") return class44;
+        if (currentPage === "class45") return class45;
         if (currentPage === "simple") return simple;
         if (currentPage === "class30") return class30;
         if (currentPage === "class29") return class29;
@@ -2130,10 +2215,82 @@
         else if (e.key === "ArrowRight") goPrev();
       });
 
+      // Browser back/forward: switch page when the URL hash changes
+      window.addEventListener("hashchange", () => {
+        const knownPages = [
+          "simple",
+          "advanced",
+          "class17",
+          "class19",
+          "class22",
+          "class24",
+          "class25",
+          "class28",
+          "class29",
+          "class30",
+          "class31",
+          "class33",
+          "class35",
+          "class37",
+          "class41",
+          "class42",
+          "class43",
+          "class44",
+          "class45",
+        ];
+        const hash = location.hash.replace(/^#/, "");
+        if (hash && knownPages.includes(hash) && hash !== currentPage) {
+          drawerItems.forEach((i) =>
+            i.classList.toggle("active", i.dataset.page === hash),
+          );
+          switchPage(hash);
+        }
+      });
+
       // ==========================================================
-      // App start
+      // App start – restore the last page (so refresh keeps the page)
       // ==========================================================
-      switchPage("simple");
+      (function restorePage() {
+        const knownPages = [
+          "simple",
+          "advanced",
+          "class17",
+          "class19",
+          "class22",
+          "class24",
+          "class25",
+          "class28",
+          "class29",
+          "class30",
+          "class31",
+          "class33",
+          "class35",
+          "class37",
+          "class41",
+          "class42",
+          "class43",
+          "class44",
+          "class45",
+        ];
+        // Prefer the URL hash (e.g. #class45); fall back to localStorage
+        let saved = "";
+        const hash = location.hash.replace(/^#/, "");
+        if (hash && knownPages.includes(hash)) {
+          saved = hash;
+        } else {
+          try {
+            saved = localStorage.getItem("iqraCurrentPage") || "";
+          } catch (e) {
+            // localStorage may be unavailable; ignore
+          }
+        }
+        const page = knownPages.includes(saved) ? saved : "simple";
+        // Mark the matching drawer item active
+        drawerItems.forEach((i) =>
+          i.classList.toggle("active", i.dataset.page === page),
+        );
+        switchPage(page);
+      })();
     </script>
   </body>
 </html>
