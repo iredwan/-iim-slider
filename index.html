@@ -627,6 +627,9 @@
       <div class="drawer-item" data-page="class35">
         <span>৩৫তম ক্লাস</span>
       </div>
+      <div class="drawer-item" data-page="class36">
+        <span>৩৬তম ক্লাস</span>
+      </div>
       <div class="drawer-item" data-page="class37">
         <span>৩৭তম ক্লাস</span>
       </div>
@@ -730,6 +733,13 @@
       <button class="tab-btn" data-tab="khali-ya">খালি 'ইয়া':</button>
       <button class="tab-btn" data-tab="hamza-wasli">হামযায়ে ওয়াসলি ও লামে তা'রীফ:</button>
       <button class="tab-btn" data-tab="tashdeed">আয়াতের শুরুতে তাশদীদযুক্ত হরফ:</button>
+    </div>
+
+    <!-- Tab view: only shown on the 36th class page -->
+    <div class="tabs" id="class36-tabs">
+      <button class="tab-btn active" data-tab="kalimi">মাদ্দে লাযিম কিলমী মুখাফফাফ</button>
+      <button class="tab-btn" data-tab="harfi-mukhaffaf">মাদ্দে লাযিম হারফী মুখাফফাফ</button>
+      <button class="tab-btn" data-tab="harfi-muthaqqal">৩৬তম ক্লাস - মাদ্দে লাযিম হারফী মুসাক্কাল</button>
     </div>
 
     <!-- Main Display Area (shared by both pages) -->
@@ -959,6 +969,8 @@
 
       const class45Tabs = document.getElementById("class45-tabs");
 
+      const class36Tabs = document.getElementById("class36-tabs");
+
       let currentPage = "simple"; // "simple" | "advanced" | "class17" | "class28"
 
       // ==========================================================
@@ -1007,6 +1019,7 @@
         class43Tabs.classList.toggle("visible", page === "class43");
         class44Tabs.classList.toggle("visible", page === "class44");
         class45Tabs.classList.toggle("visible", page === "class45");
+        class36Tabs.classList.toggle("visible", page === "class36");
         displayDiv.classList.toggle(
           "word-mode",
           page === "class17" ||
@@ -1020,6 +1033,7 @@
             page === "class31" ||
             page === "class33" ||
             page === "class35" ||
+            page === "class36" ||
             page === "class37" ||
             page === "class41" ||
             page === "class42" ||
@@ -1097,6 +1111,11 @@
           controlsContainer.classList.remove("visible");
           questionBox.classList.remove("visible");
           class35.reset();
+        } else if (page === "class36") {
+          topbarTitle.textContent = "মাদ্দে লাযিম হারফী";
+          controlsContainer.classList.remove("visible");
+          questionBox.classList.remove("visible");
+          selectTab36("kalimi");
         } else if (page === "class33") {
           topbarTitle.textContent = "মাদ্দে মুংফাসিল";
           controlsContainer.classList.remove("visible");
@@ -2129,6 +2148,52 @@
         b.addEventListener("click", () => selectTab45(b.dataset.tab)),
       );
 
+      // 36th class – Madd-e-Lazim Kalimi (Kalimi), Madd-e-Lazim Harfi (Harfi),
+      // and 36th class – Madd-e-Lazim Harfi (36th class) (three tabs)
+      const class36Viewers = {
+        kalimi: createWordViewer([
+          "آٰلْـٰٔنَ",
+        ]),
+        "harfi-mukhaffaf": createWordViewer([
+          "الٓمّٓ", "الٓمّٓرٰ", "طٰسٓمّٓ", "الٓمّٓصٓ",
+        ]),
+        "harfi-muthaqqal": createWordViewer([
+          "يٰسٓ", "صٓ", "نٓ", "الحٰمٓ", "كٓهٰيٰعصٓ", "الٓরٰ", "قٓ", "عٓسٓقٓ", "طٰسٓ",
+        ]),
+      };
+      const class36 = (() => {
+        let active = class36Viewers.kalimi;
+        return {
+          setTab(name) {
+            active = class36Viewers[name] || class36Viewers.kalimi;
+            active.reset();
+          },
+          reset() {
+            active.reset();
+          },
+          next() {
+            active.next();
+          },
+          prev() {
+            active.prev();
+          },
+        };
+      })();
+
+      function selectTab36(name) {
+        const btns = class36Tabs.querySelectorAll(".tab-btn");
+        btns.forEach((b) =>
+          b.classList.toggle("active", b.dataset.tab === name),
+        );
+        class36.setTab(name);
+        fitTextWhenReady();
+      }
+
+      const tabBtns36 = class36Tabs.querySelectorAll(".tab-btn");
+      tabBtns36.forEach((b) =>
+        b.addEventListener("click", () => selectTab36(b.dataset.tab)),
+      );
+
       // ==========================================================
       // Shared swipe + keyboard navigation, routed to active page
       // ==========================================================
@@ -2136,6 +2201,7 @@
         if (currentPage === "class31") return class31;
         if (currentPage === "class33") return class33;
         if (currentPage === "class35") return class35;
+        if (currentPage === "class36") return class36;
         if (currentPage === "class37") return class37;
         if (currentPage === "class19") return class19;
         if (currentPage === "class22") return class22;
@@ -2231,6 +2297,7 @@
           "class31",
           "class33",
           "class35",
+          "class36",
           "class37",
           "class41",
           "class42",
@@ -2265,6 +2332,7 @@
           "class31",
           "class33",
           "class35",
+          "class36",
           "class37",
           "class41",
           "class42",
