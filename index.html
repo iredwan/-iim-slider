@@ -591,6 +591,9 @@
       <div class="drawer-item active" data-page="simple">
         <span>হরফ স্লাইডার</span>
       </div>
+      <div class="drawer-item" data-page="class15">
+        <span>১৫তম ক্লাস</span>
+      </div>
       <div class="drawer-item" data-page="advanced">
         <span>মুরাক্কাব স্লাইডার</span>
       </div>
@@ -1034,6 +1037,7 @@
             page === "class33" ||
             page === "class35" ||
             page === "class36" ||
+            page === "class15" ||
             page === "class37" ||
             page === "class41" ||
             page === "class42" ||
@@ -1116,6 +1120,10 @@
           controlsContainer.classList.remove("visible");
           questionBox.classList.remove("visible");
           selectTab36("kalimi");
+        } else if (page === "class15") {
+          topbarTitle.textContent = "জবর দিয়ে বানান";
+          controlsContainer.classList.remove("visible");
+          questionBox.classList.remove("visible");
         } else if (page === "class33") {
           topbarTitle.textContent = "মাদ্দে মুংফাসিল";
           controlsContainer.classList.remove("visible");
@@ -2148,6 +2156,15 @@
         b.addEventListener("click", () => selectTab45(b.dataset.tab)),
       );
 
+      // 15th class – Jabr (verb forms)
+      const class15 = createWordViewer([
+        "خَلَقَ", "جَعَلَ", "ذَهَبَ", "فَعَلَ", "نَصَرَ", "كَتَبَ", "دَخَلَ",
+        "خَرَجَ", "بَعَثَ", "جَمَعَ", "رَفَعَ", "حَشَرَ", "عَبَسَ", "وَجَدَ",
+        "نَظَرَ", "ذَكَرَ", "حَكَمَ", "فَتَحَ", "سَأَلَ", "ضَرَبَ", "صَدَقَ",
+        "كَفَرَ", "رَزَقَ", "قَتَلَ", "غَفَرَ", "عَبَدَ", "دَرَسَ", "نَجَحَ",
+        "مَنَعَ", "طَلَبَ", "نَزَلَ", "سَجَدَ", "قَرَأَ",
+      ]);
+
       // 36th class – Madd-e-Lazim Kalimi (Kalimi), Madd-e-Lazim Harfi (Harfi),
       // and 36th class – Madd-e-Lazim Harfi (36th class) (three tabs)
       const class36Viewers = {
@@ -2212,6 +2229,7 @@
         if (currentPage === "class43") return class43;
         if (currentPage === "class44") return class44;
         if (currentPage === "class45") return class45;
+        if (currentPage === "class15") return class15;
         if (currentPage === "simple") return simple;
         if (currentPage === "class30") return class30;
         if (currentPage === "class29") return class29;
@@ -2298,6 +2316,7 @@
           "class33",
           "class35",
           "class36",
+          "class15",
           "class37",
           "class41",
           "class42",
@@ -2333,6 +2352,7 @@
           "class33",
           "class35",
           "class36",
+          "class15",
           "class37",
           "class41",
           "class42",
@@ -2343,6 +2363,7 @@
         // Prefer the URL hash (e.g. #class45); fall back to localStorage
         let saved = "";
         const hash = location.hash.replace(/^#/, "");
+        if (hash && knownPages.includes(hash)) {
         if (hash && knownPages.includes(hash)) {
           saved = hash;
         } else {
