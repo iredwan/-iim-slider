@@ -1,0 +1,569 @@
+/* আরবি লেখার ফন্ট */
+      @font-face {
+        font-family: "IIMArabic";
+        src: url("../assets/fonts/iimarabicfont.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      /* আরবি লেখার ফন্ট ২ (আলিফ জায়িদা ও আনার জন্য) */
+      @font-face {
+        font-family: "IIMArabic2";
+        src: url("../assets/fonts/iimarabicfont2.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      /* বাংলা লেখার ফন্ট */
+      @font-face {
+        font-family: "CustomFont";
+        src: url("../assets/fonts/CustomFont.ttf") format("truetype");
+        /* বাংলা ১ (U+09E7) বাদ — নিচের আলাদা @font-face থেকে আসবে */
+        unicode-range: U+0000-09E6, U+09E8-10FFFF;
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      /* বাংলা ১: CustomFont-এরই ১ হরফ, শুধু hinting ছাড়া (ছোট সাইজে ১-এর নিচের
+         অংশ কেটে যাওয়া ঠেকাতে)। ফাইলের ভেতরেই বসানো, আলাদা ফন্ট ফাইল লাগে না। */
+      @font-face {
+        font-family: "CustomFont";
+        src: url("data:font/ttf;base64,AAEAAAAOAIAAAwBgR0RFRgARAAEAAAdwAAAAFkdQT1MAGQAMAAAHiAAAABBHU1VCyc7RAQAAB5gAAAAgT1MvMnFDXYsAAAIUAAAAYGNtYXAADAo6AAACdAAAADRnYXNwABcACQAAB2AAAAAQZ2x5ZnG1PGYAAADsAAAAnGhlYWTzCkzfAAABsAAAADZoaGVhBs0A+wAAAfAAAAAkaG10eARZAJQAAAHoAAAACGxvY2EATgAVAAABqAAAAAZtYXhwABQBwAAAAYgAAAAgbmFtZXgfgBQAAAKoAAAElnBvc3T+0AAUAAAHQAAAACAAAgBmAAACNwKmAAMABwAAEyERISURIRFmAdH+LwGV/qgCpv1aPAIu/dIAAQAu//0BgAKRACUAACUUBwYjIicmNTQ3NjMyFz4BNTQnLgEnLgE1NDYzMhUcAQceARcWAYBISVYoHiUmKC1PJRQRRh9EIB0qKB43ATBFFEnbWENDFxojLR4gKhQqFjJHHT8cGkMTHixNBw8JL0kcYgAAAQAAAAIA5AAIANoABgABAAAAAAAAAAAAAAAAAAMAAQAAABUATgAAAAEAAAAAQgwjHod+Xw889QAbA+gAAAAAxswZGwAAAADK3K5b/dX+bgReBAkAAAAJAAIAAAAAAAACoABmAbkALgABAAAD6P5wAK8Ed/3V/hEEXgABAAAAAAAAAAAAAAAAAAAAAgADAkABkAAFAAACvAKKAAAAyAK8AooAAAH0ADIA+gAAAgAGAAAAAAAAAAABAAAAAAAAAAAAAAAAAABBVlJPAEAJ5wnnA+j+cACvA+gBkAAAAAEAAAAAAcYCZwAAACAAAAAAAAIAAAADAAAAFAADAAEAAAAUAAQAIAAAAAQABAABAAAJ5///AAAJ5///9hoAAQAAAAAAAAAHAFoAAwABBAkAAAPkAAAAAwABBAkAAQASA+QAAwABBAkAAgAOA/YAAwABBAkAAwAeBAQAAwABBAkABAASA+QAAwABBAkABQAaBCIAAwABBAkABgASA+QARABlAHYAZQBsAG8AcABlAHIAOgAgAFQAYQBuAGIAaQBuACAASQBzAGwAYQBtACAAUwBpAHkAYQBtAA0ACgBEAGUAdgBlAGwAbwBwAGUAZAAgAHUAbgBkAGUAcgAgACcAQQB2AHIAbwAgAEYAbwBuAHQAIABEAGUAdgBlAGwAbwBwAG0AZQBuAHQAIABQAHIAbwBqAGUAYwB0ACcALgANAAoAaAB0AHQAcAA6AC8ALwB3AHcAdwAuAG8AbQBpAGMAcgBvAG4AbABhAGIALgBjAG8AbQANAAoADQAKAFQAaABpAHMAIABGAG8AbgB0ACAAUwBvAGYAdAB3AGEAcgBlACAAaQBzACAAbABpAGMAZQBuAHMAZQBkACAAdQBuAGQAZQByACAAdABoAGUAIABTAEkATAAgAE8AcABlAG4AIABGAG8AbgB0ACAATABpAGMAZQBuAHMAZQAsACAAVgBlAHIAcwBpAG8AbgAgADEALgAwAC4AIABOAG8AIABtAG8AZABpAGYAaQBjAGEAdABpAG8AbgAgAG8AZgAgAHQAaABlACAAbABpAGMAZQBuAHMAZQAgAGkAcwAgAHAAZQByAG0AaQB0AHQAZQBkACwAIABvAG4AbAB5ACAAdgBlAHIAYgBhAHQAaQBtACAAYwBvAHAAeQAgAGkAcwAgAGEAbABsAG8AdwBlAGQALgAgAFQAaABpAHMAIABsAGkAYwBlAG4AcwBlACAAaQBzACAAYwBvAHAAaQBlAGQAIABiAGUAbABvAHcALAAgAGEAbgBkACAAaQBzACAAYQBsAHMAbwAgAGEAdgBhAGkAbABhAGIAbABlACAAdwBpAHQAaAAgAGEAIABGAEEAUQAgAGEAdAA6ACAAaAB0AHQAcAA6AC8ALwBzAGMAcgBpAHAAdABzAC4AcwBpAGwALgBvAHIAZwAvAE8ARgBMAA0ACgBMAGEAdABpAG4AIAB0AHkAcABlAGYAYQBjAGUAcwAgAGEAcgBlACAAZgByAG8AbQAgAEcAZQBuAHQAaQB1AG0AIAAoAGgAdAB0AHAAOgAvAC8AcwBjAHIAaQBwAHQAcwAuAHMAaQBsAC4AbwByAGcALwBjAG0AcwAvAHMAYwByAGkAcAB0AHMALwBwAGEAZwBlAC4AcABoAHAAPwBpAHQAZQBtAF8AaQBkAD0ARwBlAG4AdABpAHUAbQApAC4AIABHAGUAbgB0AGkAdQBtACAAaQBzACAAYQAgAHQAcgBhAGQAZQBtAGEAcgBrACAAbwBmACAAUwBJAEwAIABJAG4AdABlAHIAbgBhAHQAaQBvAG4AYQBsAC4ASwBhAGwAcAB1AHIAdQBzAGgAUgBlAGcAdQBsAGEAcgBBAFYAUgBPADoAIABLAGEAbABwAHUAcgB1AHMAaABWAGUAcgBzAGkAbwBuACAAMAAuADIANQA4AAAAAwAAAAAAAP7NABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMACAACABAAAf//AAMAAQAAAAwAAAAAAAAAAQAAAAIAAQABAAAAAQAAAAoADAAOAAAAAAAAAAEAAAAKABwAHgACYmVuZwAOYm5nMgAOAAAAAAAAAAA=")
+          format("truetype");
+        unicode-range: U+09E7;
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      :root {
+        --bg-color: #0f172a;
+        --panel-bg: rgba(30, 41, 59, 0.9);
+        --panel-border: rgba(255, 255, 255, 0.1);
+        --text-primary: #f8fafc;
+        --text-secondary: #94a3b8;
+        --text-highlight: #f59e0b;
+        --accent-blue: #60c9e6;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        max-width: 100vw;
+        max-height: 100vh;
+        max-height: 100dvh;
+        overflow: hidden;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        background-color: var(--bg-color);
+        background-image: radial-gradient(
+          circle at 50% 30%,
+          #1e293b 0%,
+          #0f172a 70%
+        );
+        font-family: "CustomFont", "Hind Siliguri", sans-serif;
+        user-select: none;
+        touch-action: pan-y;
+        color: var(--text-primary);
+      }
+
+      /* ------------------- Top Bar ------------------- */
+      .topbar {
+        width: 100%;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: var(--panel-bg);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--panel-border);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+        z-index: 200;
+        flex-shrink: 0;
+      }
+
+      .menu-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        border: 1px solid var(--panel-border);
+        background: rgba(15, 23, 42, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition:
+          border-color 0.2s ease,
+          background 0.2s ease;
+      }
+
+      .menu-btn:hover,
+      .menu-btn:focus-visible {
+        border-color: var(--accent-blue);
+        background: rgba(96, 201, 230, 0.1);
+      }
+
+      .menu-btn svg {
+        width: 20px;
+        height: 20px;
+        stroke: var(--text-primary);
+      }
+
+      .topbar-title {
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--text-primary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* ------------------- Drawer ------------------- */
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+        z-index: 300;
+      }
+
+      .overlay.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100%;
+        height: 100dvh; /* mobile browsers: exclude the hidden-toolbar area */
+        width: min(300px, 82vw);
+        background: #101c31;
+        border-left: 1px solid var(--panel-border);
+        box-shadow: -20px 0 40px rgba(0, 0, 0, 0.5);
+        transform: translateX(100%);
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        z-index: 400;
+        display: flex;
+        flex-direction: column;
+        /* extra bottom room so the last item clears browser toolbars */
+        padding: 22px 18px calc(env(safe-area-inset-bottom) + 90px);
+        gap: 6px;
+        /* many menu items: let the menu scroll instead of cutting them off */
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .drawer > * {
+        flex-shrink: 0;
+      }
+
+      .drawer.open {
+        transform: translateX(0);
+      }
+
+      .drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--panel-border);
+      }
+
+      .drawer-header h2 {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .drawer-close {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        border: 1px solid var(--panel-border);
+        background: rgba(255, 255, 255, 0.03);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .drawer-close svg {
+        width: 16px;
+        height: 16px;
+        stroke: var(--text-secondary);
+      }
+
+      .drawer-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 14px;
+        border-radius: 10px;
+        cursor: pointer;
+        color: var(--text-secondary);
+        font-size: 15.5px;
+        font-weight: 500;
+        background: transparent;
+        border: 1px solid transparent;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .drawer-item .icon {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+      }
+
+      .drawer-item:hover {
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text-primary);
+      }
+
+      .drawer-item.active {
+        background: rgba(96, 201, 230, 0.12);
+        border-color: rgba(96, 201, 230, 0.35);
+        color: var(--accent-blue);
+        font-weight: 700;
+      }
+
+      /* ------------------- Controls Panel (page 2 only) ------------------- */
+      .controls-container {
+        width: 100%;
+        padding: 14px 20px;
+        background: var(--panel-bg);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--panel-border);
+        display: none;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+        z-index: 100;
+        direction: ltr;
+        flex-shrink: 0;
+      }
+
+      .controls-container.visible {
+        display: flex;
+      }
+
+      /* হরফ স্লাইডারে শুধু শুরু/শেষ দেখায়; অবস্থান ও "একসাথে হরফ" শুধু মুরাক্কাবে */
+      .controls-container.range-only .adv-only {
+        display: none;
+      }
+
+      .control-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text-secondary);
+      }
+
+      .control-group label {
+        white-space: nowrap;
+      }
+
+      select {
+        padding: 8px 14px;
+        background-color: rgba(15, 23, 42, 0.8);
+        color: var(--text-primary);
+        border: 1px solid var(--panel-border);
+        border-radius: 8px;
+        font-family: "CustomFont", "Hind Siliguri", sans-serif;
+        font-size: 15px;
+        font-weight: 500;
+        outline: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      select:focus,
+      select:hover {
+        border-color: var(--accent-blue);
+        box-shadow: 0 0 0 2px rgba(96, 201, 230, 0.2);
+      }
+
+      /* ------------------- Display Canvas Area ------------------- */
+      .display-container {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        position: relative;
+        padding: 20px;
+        /* কোনো overflow: hidden নেই — আরবি যবর/জের/পেশ/তানউইন/সুকুন গ্লিফের
+           কালি লাইন-বক্সের বাইরে বেরিয়ে যায়; hidden থাকলে বড় হরফের দাগ
+           কেটে যেত। ট্যাব বার (z-index: 100) ও অন্যান্য UI কালির উপরে আঁকা হয়,
+           আর html/body এর overflow: hidden স্ক্রলবার আটকায়। */
+      }
+
+      .question-box {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--panel-border);
+        backdrop-filter: blur(8px);
+        padding: 10px 24px;
+        border-radius: 30px;
+        font-size: clamp(18px, 3vh, 24px);
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 25px;
+        text-align: center;
+        direction: ltr;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+        display: none;
+      }
+
+      .question-box.visible {
+        display: block;
+      }
+
+      #letter-display {
+        font-family: "IIMArabic", "CustomFont", serif;
+        font-size: min(38vh, 310px);
+        font-weight: 700;
+        text-align: center;
+        white-space: nowrap;
+        /* হারাকাত/মাদ্দ কেটে না যাওয়ার জন্য বড় line-height */
+        line-height: 1.5;
+        filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+        will-change: transform, opacity;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+      }
+
+      /* Word mode (28th class): smaller size so full words fit */
+      #letter-display.word-mode {
+        font-size: min(22vh, 170px);
+        padding: 0 12px;
+      }
+
+      /* Bare harakat marks (14th class, tab 1) have very little ink:
+         show them much larger. Must come after .word-mode to win.
+         সাইজ এমন যে তানউইন (দুই যবর/জের/পেশ) গ্লিফের পুরো কালি —
+         যা ~1.1em লম্বা — ছোট ল্যাপটপেও কনটেইনারে ঢুকে যায়
+         (0.55 × font-size নিচের দিকে বাড়ে, তাই ফন্ট ≤ কনটেইনারের ~90%)। */
+      #letter-display.harakat-mode {
+        font-size: min(48vh, 460px);
+      }
+
+      /* ------------------- Tab view (30th class only) ------------------- */
+      .tabs {
+        width: 100%;
+        display: none;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        padding: 10px 16px;
+        background: var(--panel-bg);
+        border-bottom: 1px solid var(--panel-border);
+        direction: ltr;
+        flex-shrink: 0;
+        z-index: 100;
+      }
+
+      .tabs.visible {
+        display: flex;
+      }
+
+      .tab-btn {
+        padding: 8px 18px;
+        border-radius: 999px;
+        border: 1px solid var(--panel-border);
+        background: rgba(15, 23, 42, 0.8);
+        color: var(--text-secondary);
+        font-family: "CustomFont", "Hind Siliguri", sans-serif;
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      /* সব ট্যাবের রঙ এক; সক্রিয় ট্যাব শুধু মোটা অক্ষরে বোঝা যায় */
+      .tab-btn.active {
+        font-weight: 700;
+      }
+
+      /* Waqf-e-taam round mark: half the size of the letters */
+      #letter-display .waqf {
+        font-size: 0.5em;
+        vertical-align: middle;
+      }
+
+      /* 14th class, tab 1: static info view (harakat & hamza) */
+      #letter-display .info-view {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+        justify-content: center;
+        font-family: "CustomFont", "Hind Siliguri", sans-serif;
+        font-size: clamp(20px, 4.5vh, 36px);
+        font-weight: 600;
+        white-space: normal;
+        direction: ltr;
+        line-height: 1.6;
+      }
+
+      #letter-display .info-view .ar {
+        font-family: "IIMArabic", serif;
+        font-size: 1.35em;
+        color: #0fdefa;
+        white-space: nowrap;
+      }
+
+      /* Mobile: smaller base size (long words are also auto-fitted by JS) */
+      @media (max-width: 600px) {
+        #letter-display {
+          font-size: min(26vh, 190px);
+        }
+        #letter-display.word-mode {
+          font-size: min(14vh, 96px);
+        }
+        #letter-display.harakat-mode {
+          font-size: min(40vh, 260px);
+        }
+      }
+
+      /* Arabic word (اَللّٰهُ) inside a tab label */
+      .tab-btn .ar {
+        font-family: "IIMArabic", serif;
+        font-size: 1.3em;
+        line-height: 1;
+        vertical-align: middle;
+      }
+
+      /* Mobile: compact tab buttons so three tabs fit in one row */
+      @media (max-width: 600px) {
+        .tabs {
+          gap: 6px;
+          padding: 8px 10px;
+        }
+        .tab-btn {
+          padding: 7px 10px;
+          font-size: 13.5px;
+          white-space: nowrap;
+        }
+      }
+
+      /* ------------------- Bottom prev / next buttons ------------------- */
+      .nav-buttons {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 28px;
+        padding: 10px 16px max(16px, env(safe-area-inset-bottom));
+        direction: ltr;
+        flex-shrink: 0;
+        z-index: 100;
+      }
+
+      .nav-btn {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        border: 1px solid var(--panel-border);
+        background: rgba(15, 23, 42, 0.8);
+        backdrop-filter: blur(8px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+        transition:
+          border-color 0.2s ease,
+          background 0.2s ease,
+          transform 0.1s ease;
+      }
+
+      .nav-btn:hover,
+      .nav-btn:focus-visible {
+        border-color: var(--accent-blue);
+        background: rgba(96, 201, 230, 0.12);
+      }
+
+      .nav-btn:active {
+        transform: scale(0.93);
+      }
+
+      .nav-btn svg {
+        width: 26px;
+        height: 26px;
+        stroke: var(--text-primary);
+      }
+
+      /* ------------------- Slide Animations ------------------- */
+      .slide-from-right {
+        animation: slideInFromRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .slide-from-left {
+        animation: slideInFromLeft 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes slideInFromRight {
+        0% {
+          transform: translate3d(100%, 0, 0);
+          opacity: 0;
+        }
+        100% {
+          transform: translate3d(0, 0, 0);
+          opacity: 1;
+        }
+      }
+
+      @keyframes slideInFromLeft {
+        0% {
+          transform: translate3d(-100%, 0, 0);
+          opacity: 0;
+        }
+        100% {
+          transform: translate3d(0, 0, 0);
+          opacity: 1;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .slide-from-right,
+        .slide-from-left,
+        .drawer,
+        .overlay {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
