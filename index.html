@@ -426,6 +426,53 @@
         vertical-align: middle;
       }
 
+      /* 14th class, tab 1: static info view (harakat & hamza) */
+      #letter-display .info-view {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+        justify-content: center;
+        font-family: "CustomFont", "Hind Siliguri", sans-serif;
+        font-size: clamp(20px, 4.5vh, 36px);
+        font-weight: 600;
+        white-space: normal;
+        direction: ltr;
+        line-height: 1.6;
+      }
+
+      #letter-display .info-view .ar {
+        font-family: "IIMArabic", serif;
+        font-size: 1.35em;
+        color: #0fdefa;
+        white-space: nowrap;
+      }
+
+      /* 14th class, tab 2: thick-letters note bar */
+      .class-note {
+        display: none;
+        margin: 0 16px 12px;
+        padding: 8px 20px;
+        border-radius: 14px;
+        background: rgba(15, 23, 42, 0.7);
+        border: 1px solid var(--panel-border);
+        color: var(--text-secondary);
+        font-size: clamp(14px, 2.2vh, 18px);
+        font-weight: 600;
+        text-align: center;
+        direction: ltr;
+      }
+
+      .class-note.visible {
+        display: block;
+      }
+
+      .class-note .ar {
+        font-family: "IIMArabic", serif;
+        font-size: 1.3em;
+        color: #0fdefa;
+      }
+
       /* Mobile: smaller base size (long words are also auto-fitted by JS) */
       @media (max-width: 600px) {
         #letter-display {
@@ -594,6 +641,9 @@
       <div class="drawer-item" data-page="advanced">
         <span>মুরাক্কাব স্লাইডার</span>
       </div>
+      <div class="drawer-item" data-page="class14">
+        <span>১৪তম ক্লাস</span>
+      </div>
       <div class="drawer-item" data-page="class15">
         <span>১৫তম ক্লাস</span>
       </div>
@@ -741,6 +791,13 @@
       <button class="tab-btn" data-tab="tashdeed">আয়াতের শুরুতে তাশদীদযুক্ত হরফ:</button>
     </div>
 
+    <!-- Tab view: only shown on the 14th class page -->
+    <div class="tabs" id="class14-tabs">
+      <button class="tab-btn active" data-tab="harakat">হারকাত ও হামঝা পরিচিতি</button>
+      <button class="tab-btn" data-tab="letters">যবরের উচ্চারণ</button>
+      <button class="tab-btn" data-tab="pairs">উচ্চারণগত পার্থক্য</button>
+    </div>
+
     <!-- Tab view: only shown on the 16th class page -->
     <div class="tabs" id="class16-tabs">
       <button class="tab-btn active" data-tab="letters">যের এর উচ্চারণ</button>
@@ -758,6 +815,9 @@
     <div class="display-container">
       <div class="question-box" id="question-box">
         নিচে প্রদর্শিত হরফের নাম ও অবস্থান বলুন।
+      </div>
+      <div class="class-note" id="class14-note">
+        মোটা হরফ (আকার পড়া যাবে না): <span class="ar">خَ، رَ، صَ، ضَ، طَ، ظَ، غَ، قَ</span>
       </div>
       <div id="letter-display"></div>
     </div>
@@ -983,6 +1043,8 @@
 
       const class36Tabs = document.getElementById("class36-tabs");
       const class16Tabs = document.getElementById("class16-tabs");
+      const class14Tabs = document.getElementById("class14-tabs");
+      const class14Note = document.getElementById("class14-note");
 
       let currentPage = "simple"; // "simple" | "advanced" | "class17" | "class28"
 
@@ -1034,6 +1096,8 @@
         class45Tabs.classList.toggle("visible", page === "class45");
         class36Tabs.classList.toggle("visible", page === "class36");
         class16Tabs.classList.toggle("visible", page === "class16");
+        class14Tabs.classList.toggle("visible", page === "class14");
+        class14Note.classList.remove("visible");
         displayDiv.classList.toggle(
           "word-mode",
           page === "class17" ||
@@ -1050,6 +1114,7 @@
             page === "class36" ||
             page === "class15" ||
             page === "class16" ||
+            page === "class14" ||
             page === "class37" ||
             page === "class41" ||
             page === "class42" ||
@@ -1132,6 +1197,11 @@
           controlsContainer.classList.remove("visible");
           questionBox.classList.remove("visible");
           selectTab36("kalimi");
+        } else if (page === "class14") {
+          topbarTitle.textContent = "হারকাত ও যবরের উচ্চারণ";
+          controlsContainer.classList.remove("visible");
+          questionBox.classList.remove("visible");
+          selectTab14("harakat");
         } else if (page === "class15") {
           topbarTitle.textContent = "জবর দিয়ে বানান";
           controlsContainer.classList.remove("visible");
@@ -2175,6 +2245,84 @@
       );
 
       // 15th class – Jabr (verb forms)
+      // Static viewer: fixed info content (14th class, tab 1)
+      function createStaticViewer(html) {
+        return {
+          reset() {
+            displayDiv.classList.remove("slide-from-right", "slide-from-left");
+            displayDiv.style.fontSize = "";
+            displayDiv.style.color = "";
+            displayDiv.innerHTML = html;
+          },
+          next() {},
+          prev() {},
+        };
+      }
+
+      // 14th class – Harakat & jabr pronunciation, three tabs:
+      // tab 1: harakat & hamza intro (static); tab 2: fatha letters;
+      // tab 3: similar-sounding pairs
+      const class14Viewers = {
+        harakat: createStaticViewer(
+          '<div class="info-view">' +
+            '<div>হারকাত: যবর <span class="ar">( ـَ )</span>, যের <span class="ar">( ـِ )</span>, পেশ <span class="ar">( ـُ )</span></div>' +
+            '<div>আলিফ যখন হামঝা হয়: <span class="ar" dir="rtl">اَ، اِ، اُ، اْ، اّ (ء)</span></div>' +
+            '</div>',
+        ),
+        letters: createWordViewer([
+          "اَ", "بَ", "تَ", "ثَ", "جَ", "حَ", "خَ", "دَ", "ذَ", "رَ",
+          "زَ", "سَ", "شَ", "صَ", "ضَ", "طَ", "ظَ", "عَ", "غَ", "فَ",
+          "قَ", "كَ", "لَ", "مَ", "نَ", "وَ", "هَ", "ءَ", "يَ",
+        ]),
+        pairs: createWordViewer([
+          "تَ – طَ",
+          "ذَ – زَ",
+          "دَ – ضَ",
+          "قَ – كَ",
+          "صَ – سَ",
+          "ظَ – زَ",
+          "حَ – هَ",
+          "جَ – ظَ",
+          "ءَ – عَ",
+          "زَ – جَ",
+          "ظَ – ذَ",
+          "جَ – ذَ",
+        ]),
+      };
+      const class14 = (() => {
+        let active = class14Viewers.harakat;
+        return {
+          setTab(name) {
+            active = class14Viewers[name] || class14Viewers.harakat;
+            active.reset();
+          },
+          reset() {
+            active.reset();
+          },
+          next() {
+            active.next();
+          },
+          prev() {
+            active.prev();
+          },
+        };
+      })();
+
+      function selectTab14(name) {
+        const btns = class14Tabs.querySelectorAll(".tab-btn");
+        btns.forEach((b) =>
+          b.classList.toggle("active", b.dataset.tab === name),
+        );
+        class14.setTab(name);
+        class14Note.classList.toggle("visible", name === "letters");
+        fitTextWhenReady();
+      }
+
+      const tabBtns14 = class14Tabs.querySelectorAll(".tab-btn");
+      tabBtns14.forEach((b) =>
+        b.addEventListener("click", () => selectTab14(b.dataset.tab)),
+      );
+
       // 16th class – Yerra (kasra) pronunciation, two tabs:
       // tab 1: all 29 letters with kasra; tab 2: similar-sounding pairs
       const class16Viewers = {
@@ -2301,6 +2449,7 @@
         if (currentPage === "class44") return class44;
         if (currentPage === "class45") return class45;
         if (currentPage === "class16") return class16;
+        if (currentPage === "class14") return class14;
         if (currentPage === "class15") return class15;
         if (currentPage === "simple") return simple;
         if (currentPage === "class30") return class30;
@@ -2390,6 +2539,7 @@
           "class36",
           "class15",
           "class16",
+          "class14",
           "class37",
           "class41",
           "class42",
@@ -2427,6 +2577,7 @@
           "class36",
           "class15",
           "class16",
+          "class14",
           "class37",
           "class41",
           "class42",
